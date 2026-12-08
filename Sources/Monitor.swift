@@ -163,24 +163,26 @@ final class Monitor: ObservableObject {
         let fightCPU: Double = 84 + 4 * sin(phase * 6)
         let calmCPU: Double = 22 + 8 * sin(phase) + 3 * sin(3 * phase)
         cpu = fight ? fightCPU : calmCPU
-        ramTotal = 16 * 1_073_741_824
+        ramTotal = 17_179_869_184 // 16 GB
         let ramShare: Double = 0.72 + 0.01 * sin(phase)
         ramUsed = ramTotal * ramShare
-        diskTotal = 494 * 1_000_000_000; diskUsed = 412 * 1_000_000_000
+        diskTotal = 494_000_000_000; diskUsed = 412_000_000_000
         batteryPct = 78; charging = false
-        let baseUptime: Double = 3 * 86_400 + 4 * 3_600 + 12 * 60
+        let baseUptime: Double = 274_320 // 3 days, 4 hours, 12 minutes
         uptime = baseUptime + Double(i) * 2
         tab = i >= n * 3 / 4 ? 1 : 0
         let j: Double = 1 + 0.08 * sin(phase * 2)
-        topCPU = fight
-            ? [Proc(id: 90001, name: "Xcode", cpu: 78 * j, memMB: 897),
-               Proc(id: 90002, name: "WindowServer", cpu: 9.4, memMB: 403),
-               Proc(id: 90003, name: "Google Chrome Helper", cpu: 6.1, memMB: 993),
-               Proc(id: 90004, name: "Spotlight", cpu: 2.3, memMB: 120)]
-            : [Proc(id: 90002, name: "WindowServer", cpu: 14 * j, memMB: 403),
-               Proc(id: 90003, name: "Google Chrome Helper", cpu: 9.2 * j, memMB: 993),
-               Proc(id: 90001, name: "Xcode", cpu: 5.1, memMB: 897),
-               Proc(id: 90005, name: "Finder", cpu: 1.8, memMB: 124)]
+        let fightList: [Proc] = [
+            Proc(id: 90001, name: "Xcode", cpu: 78 * j, memMB: 897),
+            Proc(id: 90002, name: "WindowServer", cpu: 9.4, memMB: 403),
+            Proc(id: 90003, name: "Google Chrome Helper", cpu: 6.1, memMB: 993),
+            Proc(id: 90004, name: "Spotlight", cpu: 2.3, memMB: 120)]
+        let calmList: [Proc] = [
+            Proc(id: 90002, name: "WindowServer", cpu: 14 * j, memMB: 403),
+            Proc(id: 90003, name: "Google Chrome Helper", cpu: 9.2 * j, memMB: 993),
+            Proc(id: 90001, name: "Xcode", cpu: 5.1, memMB: 897),
+            Proc(id: 90005, name: "Finder", cpu: 1.8, memMB: 124)]
+        topCPU = fight ? fightList : calmList
         topMem = [Proc(id: 90003, name: "Google Chrome Helper", cpu: 9, memMB: 2140),
                   Proc(id: 90001, name: "Xcode", cpu: 5, memMB: 1480),
                   Proc(id: 90006, name: "Slack", cpu: 1.2, memMB: 823),

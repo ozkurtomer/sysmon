@@ -26,7 +26,7 @@
 
 [English](README.md) · **Türkçe**
 
-[**İndir**](https://github.com/ozkurtomer/sysmon/releases/latest) · [Hata bildir](https://github.com/ozkurtomer/sysmon/issues/new/choose) · [Fikirler](https://github.com/ozkurtomer/sysmon/discussions)
+[**Web sitesi**](https://ozkurtomer.github.io/sysmon/?lang=tr) · [**İndir**](https://github.com/ozkurtomer/sysmon/releases/latest) · [Hata bildir](https://github.com/ozkurtomer/sysmon/issues/new/choose) · [Fikirler](https://github.com/ozkurtomer/sysmon/discussions)
 
 </div>
 
@@ -82,7 +82,14 @@ curl -fsSL https://raw.githubusercontent.com/ozkurtomer/sysmon/main/scripts/inst
 
 Son sürümü indirir, SysMon'u **Applications**'a kurar ve açar — **güvenlik uyarısı çıkmaz**, çünkü bu yolla inen dosyalara macOS karantina işareti koymaz. Betik [kısa ve okunabilir](scripts/install.sh).
 
-### Seçenek 2 — DMG indir
+### Seçenek 2 — Homebrew
+
+```bash
+brew tap ozkurtomer/sysmon https://github.com/ozkurtomer/sysmon
+brew install --cask sysmon
+```
+
+### Seçenek 3 — DMG indir
 
 1. [Son sürümden](https://github.com/ozkurtomer/sysmon/releases/latest) **`SysMon.dmg`** dosyasını indir ve **SysMon**'u **Applications**'a sürükle.
 2. SysMon'u aç. macOS *"Apple, SysMon'un kötü amaçlı yazılım içermediğini doğrulayamadı"* derse **Bitti**'ye tıkla (*Çöp Sepetine Taşı*'ya değil), sonra:
@@ -128,7 +135,8 @@ Harika katkılar olabilecek fikirler — birini seç ve PR aç:
 - [ ] Sıcaklık / fan bilgisi (Apple Silicon sensörleri)
 - [ ] Başarımlar ve seriler ("Sakin Sular: 1 saat %10 altı CPU")
 - [ ] Alternatif HUD temaları (retro piksel, minimal)
-- [ ] Notarize edilmiş sürümler ve Homebrew cask
+- [ ] Notarize edilmiş sürümler
+- [x] Homebrew cask (`brew tap ozkurtomer/sysmon https://github.com/ozkurtomer/sysmon`)
 
 Başlangıç görevleri için [`good first issue`](https://github.com/ozkurtomer/sysmon/labels/good%20first%20issue) etiketine bak.
 

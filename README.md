@@ -26,7 +26,7 @@
 
 **English** · [Türkçe](README.tr.md)
 
-[**Download**](https://github.com/ozkurtomer/sysmon/releases/latest) · [Report a bug](https://github.com/ozkurtomer/sysmon/issues/new/choose) · [Ideas](https://github.com/ozkurtomer/sysmon/discussions)
+[**Website**](https://ozkurtomer.github.io/sysmon/) · [**Download**](https://github.com/ozkurtomer/sysmon/releases/latest) · [Report a bug](https://github.com/ozkurtomer/sysmon/issues/new/choose) · [Ideas](https://github.com/ozkurtomer/sysmon/discussions)
 
 </div>
 
@@ -82,7 +82,14 @@ curl -fsSL https://raw.githubusercontent.com/ozkurtomer/sysmon/main/scripts/inst
 
 It downloads the latest release, installs SysMon into **Applications** and launches it — **no security warning**, because files fetched this way aren't quarantined by macOS. The script is [short and readable](scripts/install.sh).
 
-### Option 2 — Download the DMG
+### Option 2 — Homebrew
+
+```bash
+brew tap ozkurtomer/sysmon https://github.com/ozkurtomer/sysmon
+brew install --cask sysmon
+```
+
+### Option 3 — Download the DMG
 
 1. Download **`SysMon.dmg`** from the [latest release](https://github.com/ozkurtomer/sysmon/releases/latest) and drag **SysMon** into **Applications**.
 2. Open SysMon. If macOS says *"Apple could not verify SysMon is free of malware"*, click **Done** (not *Move to Trash*), then:
@@ -128,7 +135,8 @@ Ideas that would make great contributions — pick one and open a PR:
 - [ ] Temperature / fan readout (Apple Silicon sensors)
 - [ ] Achievements & streaks ("Calm Seas: 1 hour under 10% CPU")
 - [ ] Alternative HUD themes (retro pixel, minimal)
-- [ ] Notarized builds & a Homebrew cask
+- [ ] Notarized builds
+- [x] Homebrew cask (`brew tap ozkurtomer/sysmon https://github.com/ozkurtomer/sysmon`)
 
 Browse [`good first issue`](https://github.com/ozkurtomer/sysmon/labels/good%20first%20issue) for starter tasks.
 

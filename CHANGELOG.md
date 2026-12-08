@@ -2,6 +2,15 @@
 
 All notable changes are documented here. Format based on [Keep a Changelog](https://keepachangelog.com/), versions follow [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Homebrew cask (`brew tap ozkurtomer/sysmon https://github.com/ozkurtomer/sysmon && brew install --cask sysmon`), bumped automatically on each release
+- Project website: https://ozkurtomer.github.io/sysmon/
+
+### Fixed
+- `ps` stderr is discarded instead of piped, so a noisy `ps` can never block the refresh
+
 ## [1.1.1] — 2026-11-20
 
 ### Added

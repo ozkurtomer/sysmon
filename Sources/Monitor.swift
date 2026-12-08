@@ -63,7 +63,7 @@ private func readTopProcesses(sort flag: String) -> [Proc] {
     p.arguments = ["-Aco", "pid,pcpu,rss,comm", flag]
     let pipe = Pipe()
     p.standardOutput = pipe
-    p.standardError = Pipe()
+    p.standardError = FileHandle.nullDevice   // an unread Pipe could fill up and block ps
     do { try p.run() } catch { return [] }
     let data = pipe.fileHandleForReading.readDataToEndOfFile()
     p.waitUntilExit()

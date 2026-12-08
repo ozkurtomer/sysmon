@@ -160,14 +160,18 @@ final class Monitor: ObservableObject {
         isDemo = true
         let phase = Double(i) / Double(n) * 2 * .pi
         let fight = i >= n * 5 / 12 && i < n * 8 / 12
-        cpu = fight ? 84 + 4 * sin(phase * 6) : 22 + 8 * sin(phase) + 3 * sin(3 * phase)
+        let fightCPU: Double = 84 + 4 * sin(phase * 6)
+        let calmCPU: Double = 22 + 8 * sin(phase) + 3 * sin(3 * phase)
+        cpu = fight ? fightCPU : calmCPU
         ramTotal = 16 * 1_073_741_824
-        ramUsed = ramTotal * (0.72 + 0.01 * sin(phase))
+        let ramShare: Double = 0.72 + 0.01 * sin(phase)
+        ramUsed = ramTotal * ramShare
         diskTotal = 494 * 1_000_000_000; diskUsed = 412 * 1_000_000_000
         batteryPct = 78; charging = false
-        uptime = 3 * 86_400 + 4 * 3_600 + 12 * 60 + Double(i) * 2
+        let baseUptime: Double = 3 * 86_400 + 4 * 3_600 + 12 * 60
+        uptime = baseUptime + Double(i) * 2
         tab = i >= n * 3 / 4 ? 1 : 0
-        let j = 1 + 0.08 * sin(phase * 2)
+        let j: Double = 1 + 0.08 * sin(phase * 2)
         topCPU = fight
             ? [Proc(id: 90001, name: "Xcode", cpu: 78 * j, memMB: 897),
                Proc(id: 90002, name: "WindowServer", cpu: 9.4, memMB: 403),
